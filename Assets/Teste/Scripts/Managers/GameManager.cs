@@ -7,7 +7,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject standbyPanel;
     [SerializeField] private GameObject menuPanel;
     [SerializeField] private GameObject gamePanel;
-    [SerializeField] private GameObject resultPanel;
+    [SerializeField] private GameObject scorePanel;
+    [SerializeField] private GameObject winPanel;
+    [SerializeField] private GameObject losePanel;
     [SerializeField] private CartaManager cartaManager;
 
     public void Start()
@@ -33,8 +35,16 @@ public class GameManager : MonoBehaviour
                 StartPlay();
                 break;
 
-            case GameState.Result:
-                ShowResults();
+            case GameState.Results:
+                ShowResult();
+                break;
+
+            case GameState.Win:
+                ShowWin();
+                break;
+
+            case GameState.Lost:
+                ShowLost();
                 break;
         }
     }
@@ -54,12 +64,16 @@ public class GameManager : MonoBehaviour
         ChangeState(GameState.Standby);
     }
 
+   
+
     void ShowStandby()
         {
             standbyPanel.SetActive(true);
             menuPanel.SetActive(false);
             gamePanel.SetActive(false);
-            resultPanel.SetActive(false);
+            scorePanel.SetActive(false);
+            winPanel.SetActive(false);
+            losePanel.SetActive(false);
         }
 
         void ShowMenu()
@@ -67,7 +81,9 @@ public class GameManager : MonoBehaviour
             standbyPanel.SetActive(false);
             menuPanel.SetActive(true);
             gamePanel.SetActive(false);
-            resultPanel.SetActive(false);
+            scorePanel.SetActive(false);
+            winPanel.SetActive(false);
+            losePanel.SetActive(false);
         }
         
         void StartPlay()
@@ -75,17 +91,41 @@ public class GameManager : MonoBehaviour
             standbyPanel.SetActive(false);
             menuPanel.SetActive(false);
             gamePanel.SetActive(true);
-            resultPanel.SetActive(false);
+            scorePanel.SetActive(false);
+            winPanel.SetActive(false);
+            losePanel.SetActive(false);
             cartaManager.IniciarJogo();
         }
 
-        void ShowResults()
+    void ShowResult()
+    {
+        standbyPanel.SetActive(false);
+        menuPanel.SetActive(false);
+        gamePanel.SetActive(false);
+        scorePanel.SetActive(true);
+        winPanel.SetActive(false);
+        losePanel.SetActive(false);
+    }
+
+        void ShowLost()
         {
             standbyPanel.SetActive(false);
             menuPanel.SetActive(false);
             gamePanel.SetActive(false);
-            resultPanel.SetActive(true);
+            scorePanel.SetActive(false);
+            winPanel.SetActive(true);
+            losePanel.SetActive(false);
         }
 
-    }
+        void ShowWin()
+        {
+            standbyPanel.SetActive(false);
+            menuPanel.SetActive(false);
+            gamePanel.SetActive(false);
+            scorePanel.SetActive(false);
+            winPanel.SetActive(true);
+            losePanel.SetActive(false);
+        }
+
+}
 

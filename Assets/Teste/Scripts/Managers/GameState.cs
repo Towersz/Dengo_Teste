@@ -5,5 +5,7 @@ public enum GameState
     Standby,
     Menu,
     Playing,
-    Result
+    Results,
+    Win,
+    Lost
 }
