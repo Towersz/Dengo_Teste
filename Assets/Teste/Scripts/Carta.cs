@@ -11,6 +11,7 @@ public class Carta : MonoBehaviour
     public CartaManager manager;
 
     public bool isSelected;
+    
 
 
     public void OnCartaClick()

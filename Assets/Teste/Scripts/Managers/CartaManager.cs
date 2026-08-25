@@ -1,23 +1,76 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class CartaManager : MonoBehaviour
 {
+    [Header("Cartas")]
     [SerializeField] Carta cartaPrefab;
     [SerializeField] Transform gridTransform;
     [SerializeField] Sprite[] sprites;
-    
-    private List<Sprite> spritePairs;
 
+    [Header("Tempo")]
+    [SerializeField] float tempoDeJogo = 45f;
+    [SerializeField] TMP_Text tempoText;
+    [Header("Pontuação")]
+    [SerializeField] int pontosMaximo = 2000;
+    [SerializeField]  int pontosMinimo = 900;
+
+    int pontos;
+
+     List<Sprite> spritePairs;
+
+    [SerializeField]GameManager panelManager;
     Carta firstSelected;
     Carta secondSelected;
     int matchCount;
+
+    float tempoRestante;
+    bool jogoAtivo;
+    
 
     public void IniciarJogo()
     {
         PrepareSprites();
         CreateCartas();
+
+        matchCount = 0;
+
+        tempoRestante = tempoDeJogo;
+        jogoAtivo = true;
+
+        AtualizarTempo();
+    }
+
+    private void Update()
+    {
+        if (!jogoAtivo)
+        {
+            return;
+        }
+        tempoRestante -= Time.deltaTime;
+
+        if (tempoRestante <= 0f)
+        {
+            tempoRestante = 0f;
+            AtualizarTempo();
+            pontos = CalcularPontos();
+
+            Derrota();
+
+            return;
+        }
+
+        AtualizarTempo();
+    }
+
+    private void AtualizarTempo()
+    {
+        int minutos = Mathf.FloorToInt(tempoRestante / 60f);
+        int segundos = Mathf.FloorToInt(tempoRestante % 60f);
+
+        tempoText.text = $"{minutos:00}:{segundos:00}";
     }
     private void PrepareSprites()
     {
@@ -43,6 +96,10 @@ public class CartaManager : MonoBehaviour
 
     public void CartaSelect(Carta carta)
     {
+        if (!jogoAtivo)
+        {
+            return;
+        }
         if (carta.isSelected == false)
         {
             carta.Show();
@@ -71,7 +128,7 @@ public class CartaManager : MonoBehaviour
             matchCount++;
             if (matchCount >= spritePairs.Count / 2)
             {
-
+                FimJogo();
             }
         }
         else
@@ -80,6 +137,39 @@ public class CartaManager : MonoBehaviour
             b.Hide();
         }
     }
+
+    private void FimJogo()
+    {
+        jogoAtivo = false;
+        pontos = CalcularPontos();
+
+        if (pontos >= pontosMinimo)
+        {
+            Vitoria();
+        }
+        else
+        {
+            Derrota();
+        }
+    }
+
+    private void Vitoria()
+    {
+        panelManager.ShowResultado(true, pontos);
+    }
+
+    private void Derrota()
+    {
+        panelManager.ShowResultado(false,pontos);
+    }
+
+    private int CalcularPontos()
+    {
+        float porcentagemTempo = tempoRestante / tempoDeJogo;
+
+        return Mathf.RoundToInt(pontosMaximo * porcentagemTempo);
+    }
+
 
     void RandomSprites(List<Sprite> spritelist)
     {

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -11,6 +12,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject winPanel;
     [SerializeField] private GameObject losePanel;
     [SerializeField] private CartaManager cartaManager;
+    [SerializeField] private TMP_Text pontuacaoText;
+
+    bool jogadorVenceu;
 
     public void Start()
     {
@@ -64,7 +68,28 @@ public class GameManager : MonoBehaviour
         ChangeState(GameState.Standby);
     }
 
-   
+    public void ShowResultado(bool venceu, int pontos)
+    {
+        jogadorVenceu = venceu;
+
+        pontuacaoText.text = pontos.ToString();
+
+        ChangeState(GameState.Results);
+    }
+
+    public void Continue()
+    {
+        if (jogadorVenceu)
+        {
+            ChangeState(GameState.Win);
+        }
+        else
+        {
+            ChangeState(GameState.Lost);
+        }
+    }
+
+
 
     void ShowStandby()
         {
@@ -97,7 +122,7 @@ public class GameManager : MonoBehaviour
             cartaManager.IniciarJogo();
         }
 
-    void ShowResult()
+   void ShowResult()
     {
         standbyPanel.SetActive(false);
         menuPanel.SetActive(false);
@@ -113,8 +138,8 @@ public class GameManager : MonoBehaviour
             menuPanel.SetActive(false);
             gamePanel.SetActive(false);
             scorePanel.SetActive(false);
-            winPanel.SetActive(true);
-            losePanel.SetActive(false);
+            winPanel.SetActive(false);
+            losePanel.SetActive(true);
         }
 
         void ShowWin()
