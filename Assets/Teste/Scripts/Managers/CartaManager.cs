@@ -42,7 +42,7 @@ public class CartaManager : MonoBehaviour
         PrepareSprites();
         CreateCartas();
 
-        matchCount = 0;
+        
 
         tempoRestante = tempoDeJogo;
         jogoAtivo = true;
@@ -61,6 +61,7 @@ public class CartaManager : MonoBehaviour
         if (tempoRestante <= 0f)
         {
             tempoRestante = 0f;
+            jogoAtivo = false;
             AtualizarTempo();
             pontos = CalcularPontos();
 

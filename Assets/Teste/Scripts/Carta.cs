@@ -38,7 +38,7 @@ public class Carta : MonoBehaviour
         Tween.Rotation(transform,
             new Vector3(0f, 0f, 0f), 0.2f);
 
-        Tween.Delay(0.1f, () =>
+        Tween.Delay(0.3f, () =>
         {
             iconImage.sprite = hiddenIcon;
             isSelected = false;
