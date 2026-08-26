@@ -32,6 +32,13 @@ public class CartaManager : MonoBehaviour
 
     public void IniciarJogo()
     {
+        LimparCartas();
+
+        matchCount = 0;
+
+        firstSelected = null;
+        secondSelected = null;
+
         PrepareSprites();
         CreateCartas();
 
@@ -163,12 +170,21 @@ public class CartaManager : MonoBehaviour
         panelManager.ShowResultado(false,pontos);
     }
 
+    private void LimparCartas()
+    {
+        foreach (Transform carta in gridTransform)
+        {
+            Destroy(carta.gameObject);
+        }
+    }
+
     private int CalcularPontos()
     {
         float porcentagemTempo = tempoRestante / tempoDeJogo;
 
         return Mathf.RoundToInt(pontosMaximo * porcentagemTempo);
     }
+
 
 
     void RandomSprites(List<Sprite> spritelist)

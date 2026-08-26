@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -4, y: 0}
   m_SizeDelta: {x: 200, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8719314644100209118
@@ -143,7 +143,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: cf1bf53ad4e631745b87153dfc2d78bb, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c9f1506ef806aaa4b8423a9b551b4fb4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -166,7 +166,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carta
   iconImage: {fileID: 3803138378879814891}
-  hiddenIcon: {fileID: 21300000, guid: cf1bf53ad4e631745b87153dfc2d78bb, type: 3}
+  hiddenIcon: {fileID: 21300000, guid: c9f1506ef806aaa4b8423a9b551b4fb4, type: 3}
   showIcon: {fileID: 0}
   manager: {fileID: 0}
   isSelected: 0
